@@ -1204,15 +1204,36 @@ header.major h2,
   font-size: 1.08rem;
   font-weight: 700;
   line-height: 1.16;
-  box-shadow: 4px 7px 10px rgba(62, 37, 24, 0.28);
-  transition: box-shadow 180ms ease, transform 180ms ease;
+  isolation: isolate;
+  filter: drop-shadow(4px 7px 5px rgba(62, 37, 24, 0.28));
+  transition: filter 180ms ease, transform 180ms ease;
+}
+
+.sticky-note::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #f1fafc url('images/watercolor-paper.png') center / 100% 100% no-repeat;
+  filter: hue-rotate(var(--paper-hue, 0deg));
+  clip-path: polygon(
+    0.5% 2%, 5% 0.5%, 9% 1.7%, 14% 0.2%, 20% 1.1%, 25% 0.4%,
+    30% 1.8%, 36% 0.6%, 42% 1.5%, 48% 0%, 54% 1.2%, 60% 0.6%,
+    67% 1.8%, 74% 0.5%, 81% 1.4%, 86% 0.3%, 92% 1.7%, 98.8% 0.7%,
+    100% 7%, 98.9% 14%, 99.8% 22%, 99.1% 31%, 100% 40%, 98.9% 50%,
+    99.8% 63%, 98.8% 75%, 100% 87%, 99% 98%, 93% 99.7%, 87% 98.7%,
+    80% 100%, 74% 98.6%, 67% 99.4%, 62% 98.4%, 57% 100%, 51% 99%,
+    44% 99.8%, 38% 98.6%, 32% 99.7%, 26% 98.5%, 20% 99.4%, 14% 98.5%,
+    8% 99.5%, 1% 98.5%, 0.1% 89%, 1% 80%, 0% 69%, 0.8% 58%,
+    0% 47%, 1% 36%, 0.2% 25%, 1.1% 15%
+  );
 }
 
 .sticky-note p { margin: 0; }
-.sticky-note--imaging { z-index: 2; margin: 0.4rem 0.3rem 0 0; padding-right: 5.9rem; background: #bfd6df; transform: rotate(-2.7deg); }
-.sticky-note--organizing { z-index: 3; margin: 1.6rem 0 0 -0.9rem; background: #d0c3dc; transform: rotate(2.7deg); }
-.sticky-note--evals { z-index: 1; margin: 0.25rem 0 0 -0.7rem; background: #bfd4c4; transform: rotate(-1.8deg); }
-.sticky-note:hover { z-index: 5; box-shadow: 7px 14px 17px rgba(62, 37, 24, 0.35); transform: rotate(0.3deg) translateY(-7px) scale(1.018); }
+.sticky-note--imaging { z-index: 2; margin: 0.4rem 0.3rem 0 0; padding-right: 5.9rem; transform: rotate(-2.7deg); }
+.sticky-note--organizing { z-index: 3; margin: 1.6rem 0 0 -0.9rem; --paper-hue: 77deg; transform: rotate(2.7deg); }
+.sticky-note--evals { z-index: 1; margin: 0.25rem 0 0 -0.7rem; --paper-hue: -76deg; transform: rotate(-1.8deg); }
+.sticky-note:hover { z-index: 5; filter: drop-shadow(7px 12px 8px rgba(62, 37, 24, 0.35)); transform: rotate(0.3deg) translateY(-7px) scale(1.018); }
 
 .push-pin {
   position: absolute;
@@ -1502,6 +1523,56 @@ body.landing-minimal .bookshelf {
   max-width: 860px;
 }
 
+body.landing-minimal .shelf-board {
+  --shelf-depth: 34px;
+  --shelf-taper: 8%;
+  pointer-events: none;
+}
+
+body.landing-minimal .shelf-board::after {
+  inset: auto 0 100%;
+  height: var(--shelf-depth);
+  border-radius: 0;
+  clip-path: polygon(var(--shelf-taper) 0, calc(100% - var(--shelf-taper)) 0, 100% 100%, 0 100%);
+  background:
+    url('images/wood-grain.png') center / 800px 75% repeat-x,
+    linear-gradient(180deg, #9f8a72, #c8b199 20%, #e4d4bd 100%);
+  background-blend-mode: multiply, normal;
+}
+
+body.landing-minimal .shelf-board::before {
+  height: 2px;
+  background: linear-gradient(90deg, #ab947c, #f3e8d7 18% 82%, #ab947c);
+}
+
+body.landing-minimal .bookshelf .books-row,
+body.landing-minimal .currently-row {
+  position: relative;
+  padding-bottom: 41px;
+}
+
+body.landing-minimal .plaque-row::before {
+  bottom: 41px;
+}
+
+@media (max-width: 600px) {
+  body.landing-minimal .shelf-board {
+    --shelf-depth: 23px;
+    --shelf-taper: 5%;
+    left: -12px;
+    right: -12px;
+  }
+
+  body.landing-minimal .bookshelf .books-row,
+  body.landing-minimal .currently-row {
+    padding-bottom: 37px;
+  }
+
+  body.landing-minimal .plaque-row::before {
+    bottom: 37px;
+  }
+}
+
 body.landing-minimal .bookshelf.primary-shelf {
   animation-delay: 0.08s;
 }
@@ -1548,6 +1619,26 @@ body.landing-minimal .book .spine-text {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-weight: 600;
   letter-spacing: 0.1em;
+}
+
+body.landing-minimal .book .spine-text,
+body.landing-minimal .book:hover .spine-text {
+  background: none;
+  color: #fff4df;
+  -webkit-text-fill-color: currentColor;
+  font-size: 1.05rem;
+  letter-spacing: 0.035em;
+  text-transform: none;
+}
+
+body.landing-minimal .book:not(.horizontal) .spine-text {
+  padding: 0;
+}
+
+body.landing-minimal .book:focus-visible {
+  outline: 3px solid #473655;
+  outline-offset: 3px;
+  z-index: 6;
 }
 
 body.landing-minimal .painting-frame--small {
@@ -1627,6 +1718,163 @@ body.landing-minimal .library-footer .copyright {
 
   body.landing-minimal .bookshelf {
     margin-bottom: 34px;
+  }
+}
+
+@media (max-width: 600px) {
+  body.landing-minimal .books-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 8px;
+    min-height: 0;
+    padding-inline: 0;
+  }
+
+  body.landing-minimal .plaque-row {
+    display: flex;
+  }
+
+  body.landing-minimal .book-stack {
+    display: contents;
+  }
+
+  body.landing-minimal .books-row .book {
+    width: 100% !important;
+    height: auto;
+    min-height: 48px;
+    padding: 8px 6px 8px 13px;
+    border-radius: 3px 5px 5px 3px;
+    background:
+      linear-gradient(90deg, #0005 0 5px, #fff4 5px 7px, transparent 7px),
+      linear-gradient(180deg, #fff1, #0002),
+      var(--book-color);
+  }
+
+  body.landing-minimal .books-row .book::before,
+  body.landing-minimal .books-row .book::after {
+    display: none;
+  }
+
+  body.landing-minimal .books-row .book .spine-text {
+    writing-mode: horizontal-tb;
+    transform: none;
+    padding: 0 !important;
+    white-space: normal;
+    overflow: visible;
+    max-height: none;
+    text-align: center;
+    line-height: 1.05;
+  }
+
+  body.landing-minimal .books-row .book:hover {
+    transform: none !important;
+  }
+}
+
+/* Rounded bindings and cover boards on the homepage shelves. */
+body.landing-minimal .books-row .book {
+  border-radius: 8px 5px 5px 8px / 6px 4px 4px 6px;
+  background:
+    linear-gradient(90deg, transparent 0 9%, #211a294d 10%, #fff2 13%, transparent 17%),
+    linear-gradient(90deg, #1b152947, #fff2 36%, transparent 57%, #17122170 100%),
+    var(--book-color);
+  box-shadow: 0 3px 4px #3026374d, 1px 6px 10px #30263720;
+}
+
+body.landing-minimal .books-row .book.horizontal {
+  border-radius: 5px 4px 4px 5px;
+  background:
+    linear-gradient(90deg, #211a294d 0 5px, #fff3 6px, transparent 8px),
+    linear-gradient(180deg, #211a2940, #fff3 33%, transparent 65%, #17122170),
+    var(--book-color);
+}
+
+body.landing-minimal .volume-adjacent {
+  margin-right: -8px;
+}
+
+.volume-cover {
+  position: absolute;
+  top: 1px;
+  left: calc(100% - 1px);
+  width: 23px;
+  height: calc(var(--book-height) - var(--neighbor-height));
+  background:
+    linear-gradient(100deg, #fff2 0, #251a2d40 12%, #1e1423a6 100%),
+    var(--book-color);
+  clip-path: polygon(0 0, 100% min(9px, 65%), 100% 100%, 0 100%);
+  pointer-events: none;
+}
+
+.volume-adjacent:hover .volume-cover {
+  height: calc(var(--book-height) - var(--neighbor-height) + 14px);
+}
+
+.volume-terminal .volume-cover {
+  width: 9px;
+  height: calc(100% - 2px);
+  clip-path: polygon(0 0, 100% 5px, 100% calc(100% - 5px), 0 100%);
+}
+
+body.landing-minimal .books-row .mandala-volume::before,
+body.landing-minimal .books-row .mandala-volume::after {
+  height: 15px;
+  mask:
+    radial-gradient(circle at center, #000 0 2px, transparent 2.3px 4.7px, #000 5px 5.8px, transparent 6.1px),
+    radial-gradient(circle at 50% 24%, #000 1.1px, transparent 1.5px),
+    radial-gradient(circle at 50% 76%, #000 1.1px, transparent 1.5px),
+    radial-gradient(circle at calc(50% - 4px) 50%, #000 1.1px, transparent 1.5px),
+    radial-gradient(circle at calc(50% + 4px) 50%, #000 1.1px, transparent 1.5px),
+    radial-gradient(circle at calc(50% - 3px) 31%, #000 1.1px, transparent 1.5px),
+    radial-gradient(circle at calc(50% + 3px) 31%, #000 1.1px, transparent 1.5px),
+    radial-gradient(circle at calc(50% - 3px) 69%, #000 1.1px, transparent 1.5px),
+    radial-gradient(circle at calc(50% + 3px) 69%, #000 1.1px, transparent 1.5px);
+}
+
+body.landing-minimal .shelf-decor.painting-frame--small {
+  height: auto;
+  padding: 8px;
+}
+
+body.landing-minimal .shelf-decor.painting-frame--small::before {
+  inset: 0;
+  background:
+    linear-gradient(135deg, #f4cea842, transparent 36%, #26120948),
+    url('images/wood-grain.png') center / 220px 24px repeat,
+    #956c49;
+  border: 1px solid #68472f;
+  box-shadow:
+    0 5px 10px #3825164d,
+    inset 0 0 0 2px #e0ba884d,
+    inset -2px -2px 3px #3e211cc4;
+}
+
+@media (max-width: 900px) {
+  body.landing-minimal .volume-adjacent {
+    margin-right: -6px;
+  }
+}
+
+@media (max-width: 840px) {
+  body.landing-minimal .shelf-decor.painting-frame--small {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  body.landing-minimal .books-row .book,
+  body.landing-minimal .books-row .book.horizontal {
+    margin-right: 0;
+    border-radius: 6px 4px 4px 6px;
+    background:
+      linear-gradient(90deg, #211a294d 0 5px, #fff3 6px, transparent 8px),
+      linear-gradient(180deg, #fff2, transparent 56%, #17122155),
+      var(--book-color);
+  }
+
+  .volume-cover {
+    display: none;
   }
 }
 

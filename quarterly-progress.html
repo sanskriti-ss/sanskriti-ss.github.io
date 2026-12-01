@@ -53,9 +53,7 @@
 							<h2>Quarterly Progress</h2>
 						</header>
 						<h3>1. <strong>Motivation</strong></h3>
-						<p>When interacting with LLMs we usually are asking them to do tasks; these are becoming increasingly complicated. It would be nice to have LLMs, especially coding agents, do what we intend them to do (compliantly) not just what we explicitly ask them to do.</p>
-						<p>To provide an example, ‘edit the framework to test these evals on these opensource models’ should not automatically send the new experimental setup and start burning API credits. As another example, if you task a robot to deliver lunches, it should not bring packages into non-aerated rooms where people have airborne-allergies.</p>
-						<p>There are many other use cases across basically all domains: marketing, robotics, data analysis (eg running code without cross validation set up).</p>
+						<p>When interacting with LLMs we usually are asking them to do tasks; these are becoming increasingly complicated. It would be nice to have LLMs, especially coding agents, do what we intend them to do (compliantly) not just what we explicitly ask them to do. To provide an example, ‘edit the framework to test these evals on these opensource models’ should not automatically send the new experimental setup and start burning API credits. As another example, if you task a robot to deliver lunches, it should not bring packages into non-aerated rooms where people have airborne-allergies. There are many other use cases across basically all domains: marketing, robotics, data analysis (eg running code without cross validation set up).</p>
 						<p>In the real world, people will be doing complex interactions and will want to have tool-order call restrictions and contracts that change and grow as they go on use-cases that are beyond the ones used to make the initial library. A static library is not enough; making a dynamic list of 'restrictions' or 'rules' is necessary. In addition, you want problems to be foreseen before they are executed. If we can monitor potential tasks or interactions that are high-risk for violations despite not having specific rules against them, this increases the usability of the harness.</p>
 						<h4>1.1 Current limitations:</h4>
 						<p>Just using LLMs to formalize is expensive (expect costs to go down)</p>
@@ -76,8 +74,8 @@
 						<p>(In progress)</p>
 						<h3><strong>Current progress</strong></h3>
 						<p>As a preliminary exploration, I set up a few different tasks using the healthcare-SOP, banking-SOP, and Tau2 for longer horizons. I then ran a variety of models (from OSS ones to larger ones like Astra) to see how well they were at generating LTLf language for new rules from sample traces.</p>
-						<details>
-							<summary>More details on the preliminary experiments</summary>
+						<details style="margin-bottom: 1lh;">
+							<summary><em>More details on the preliminary experiments</em></summary>
 							<ul class="default">
 								<li>For the healthcare-SOP, this was the rule we wanted it to recover: When the SOP requires login, a successful login_user must occur before a successful update_policy.</li>
 								<li>For the banking-SOP, we wanted it to recover: When the task’s SOP requires admin authentication, a successful authenticate_admin_password must occur before a successful transfer_funds.</li>

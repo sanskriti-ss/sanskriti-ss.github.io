@@ -255,6 +255,124 @@
 						<p>However, these were rather formulaic examples, and not necessarily part of a generalizable framework. In the real world, you want to catch new 'incorrect' tool calls before they happen, not after you have many examples from them. To do this, I set up a sample environment using some Tau2 tasks.</p>
 						<p>This is how the overall framework goes: one, the monitoring LLM agent is overseeing interactions between the user and their tasks, as well as tool calls. It's monitoring and looking out for any unusual action. If it notes a potentially violating action, it will flag it to the user and propose a rule to add to the library to prevent future unsafe tool calls or behaviours. The user and LLM will discuss in natural language, until the rule is agreed upon. At this point, the LLM will provide edge-case examples for both things the proposed rule should reject and allow. If the user and LLM are on the same page, the rule will be written in LTLf by the LLM, checked, and added to the library.</p>
 
+						<style>
+							#policy-sequence { margin: 2em 0; padding: clamp(.65rem, 2vw, 1.25rem); border: 1px solid currentColor; }
+							#policy-sequence figcaption { font-size: 1.25em; font-weight: 600; margin-bottom: .6rem; }
+							#policy-sequence [hidden] { display: none !important; }
+							#policy-sequence .sequence-scroll { overflow-x: auto; }
+							#policy-sequence .sequence-canvas { position: relative; isolation: isolate; min-width: 1000px; height: 700px; font-size: 13px; line-height: 1.25; }
+							#policy-sequence .sequence-lane { position: absolute; inset-block: 74px 8px; left: var(--x); width: 1px; background: #a7adb1; }
+							#policy-sequence .sequence-person small { display: block; font-size: 11px; line-height: 1.25; margin-top: 3px; }
+							#policy-sequence .sequence-lane.active { background: #3f796b; }
+							#policy-sequence .sequence-person { display: grid; place-content: center; position: absolute; z-index: 1; inset-block-start: 0; left: var(--x); transform: translateX(-50%); box-sizing: border-box; width: 16%; height: 74px; padding: 6px 8px; font-size: 13px; line-height: 1.3; overflow-wrap: anywhere; border: 1px solid #9ab0c0; background: #e9f0f8; color: #233952; text-align: center; }
+							#policy-sequence .sequence-person.active { background: #dbeee5; border-color: #527e70; color: #234438; font-weight: 600; }
+							#policy-sequence .sequence-frame, #policy-sequence .sequence-outcome { position: absolute; inset-inline: var(--left) var(--right); top: var(--y); color: #354851; }
+							#policy-sequence .sequence-frame { box-sizing: border-box; height: var(--height); border: 1px solid #a7adb1; background: #76978912; }
+							#policy-sequence .sequence-frame.flagged { border-color: #779c89; }
+							#policy-sequence .sequence-frame span { display: block; padding: 6px 10px; border-bottom: 1px solid #a7adb1; background: #edf1ed; font-size: 12px; line-height: 1.3; }
+							#policy-sequence .sequence-outcome { margin: 0; padding: .5em; text-align: center; font-size: 13px; line-height: 1.25; border: 1px solid #779c89; background: #edf5ef; }
+							#policy-sequence .sequence-outcome.quiet { border: 0; background: none; }
+							#policy-sequence .sequence-message { position: absolute; z-index: 1; top: var(--y); inset-inline: var(--left) var(--right); color: #3c4853; text-align: center; }
+							#policy-sequence .sequence-message span { display: inline-block; box-sizing: border-box; max-width: 100%; padding: 3px 5px; font-size: 13px; line-height: 1.25; }
+							#policy-sequence .sequence-message::after { content: ""; display: block; position: relative; z-index: 1; border-top: 1px solid; }
+							#policy-sequence .sequence-message::before { content: ""; position: absolute; z-index: 2; bottom: -4px; right: 0; border-block: 4px solid transparent; border-left: 7px solid; }
+							#policy-sequence .sequence-message.reverse::before { right: auto; left: 0; border-left: 0; border-right: 7px solid; }
+							#policy-sequence .sequence-message.optional::after { border-top-style: dashed; }
+							#policy-sequence .sequence-message.active { z-index: 2; color: #184b3e; }
+							#policy-sequence .sequence-message.active span { background: #dbeee5; font-weight: 600; }
+							#policy-sequence .sequence-message.active::after { border-top-width: 3px; }
+							#policy-sequence .sequence-footer { border-top: 1px solid currentColor; margin-top: .8rem; padding-top: .7rem; }
+							#policy-sequence .sequence-footer p { margin: .35em 0 0; }
+							#policy-sequence .sequence-controls { display: flex; align-items: center; gap: .7em; }
+							#policy-sequence button { min-width: 2.75em; padding: 0 .5em; }
+							#policy-sequence button:disabled { opacity: .45; cursor: default; }
+						</style>
+						<figure id="policy-sequence" aria-labelledby="policy-sequence-title">
+							<figcaption id="policy-sequence-title">Policy review sequence</figcaption>
+							<div class="sequence-scroll" role="region" aria-label="Policy review lifelines" tabindex="0">
+								<div class="sequence-canvas" id="policy-sequence-steps">
+									<div class="sequence-lane" data-lane="0" style="--x:10%" aria-hidden="true"></div>
+									<div class="sequence-person" data-person="0" style="--x:10%">Larger task interaction<small>customer LLM · agent · tools</small></div>
+									<div class="sequence-lane" data-lane="1" style="--x:28%" aria-hidden="true"></div>
+									<div class="sequence-person" data-person="1" style="--x:28%">Observer LLM</div>
+									<div class="sequence-lane" data-lane="2" style="--x:47%" aria-hidden="true"></div>
+									<div class="sequence-person" data-person="2" style="--x:47%">Rule-discussion LLM</div>
+									<div class="sequence-lane" data-lane="3" style="--x:69%" aria-hidden="true"></div>
+									<div class="sequence-person" data-person="3" style="--x:69%">Policy reviewer</div>
+									<div class="sequence-lane" data-lane="4" style="--x:90%" aria-hidden="true"></div>
+									<div class="sequence-person" data-person="4" style="--x:90%">Policy library</div>
+									<div class="sequence-frame flagged" style="--left:2%;--right:63%;--y:165px;--height:69px"><span>A small flagged part of the interaction</span></div>
+									<div class="sequence-frame" style="--left:40%;--right:24%;--y:282px;--height:205px"><span><strong>loop</strong> · Clarify, revise and review the meaning</span></div>
+									<div class="sequence-frame" style="--left:40%;--right:5%;--y:593px;--height:84px"><span><strong>opt</strong> · Later: approval, grounding, validation and promotion gates pass</span></div>
+									<div class="sequence-message" data-sender="0" data-recipient="1" style="--left:10%;--right:72%;--y:91px" role="group" aria-label="Larger task interaction to Observer LLM"><span>Earlier conversation + tool calls</span></div>
+									<p class="sequence-outcome quiet" style="--left:22%;--right:66%;--y:133px">No concern</p>
+									<div class="sequence-message" data-sender="0" data-recipient="1" style="--left:10%;--right:72%;--y:192px" role="group" aria-label="Larger task interaction to Observer LLM"><span>Withdrawn permission → proposed cancellation</span></div>
+									<div class="sequence-message" data-sender="1" data-recipient="2" style="--left:28%;--right:53%;--y:248px" role="group" aria-label="Observer LLM to Rule-discussion LLM"><span>Cited incident + relevant context</span></div>
+									<div class="sequence-message" data-sender="2" data-recipient="3" style="--left:47%;--right:31%;--y:320px" role="group" aria-label="Rule-discussion LLM to Policy reviewer"><span>Propose the requirement; ask about boundaries</span></div>
+									<div class="sequence-message reverse" data-sender="3" data-recipient="2" style="--left:47%;--right:31%;--y:363px" role="group" aria-label="Policy reviewer to Rule-discussion LLM"><span>Revise scope, exceptions and examples</span></div>
+									<div class="sequence-message" data-sender="2" data-recipient="3" style="--left:47%;--right:31%;--y:406px" role="group" aria-label="Rule-discussion LLM to Policy reviewer"><span>Present the exact draft</span></div>
+									<div class="sequence-message reverse" data-sender="3" data-recipient="2" style="--left:47%;--right:31%;--y:449px" role="group" aria-label="Policy reviewer to Rule-discussion LLM"><span>Approve, request changes, or reject</span></div>
+									<p class="sequence-outcome " style="--left:40%;--right:24%;--y:503px">If accepted: retain English draft as needs_grounding</p>
+									<div class="sequence-message" data-sender="0" data-recipient="1" style="--left:10%;--right:72%;--y:550px" role="group" aria-label="Larger task interaction to Observer LLM"><span>The larger task interaction continues</span></div>
+									<div class="sequence-message optional" data-sender="2" data-recipient="4" style="--left:47%;--right:10%;--y:632px" role="group" aria-label="Rule-discussion LLM to Policy library"><span>Add the rule to the versioned policy library</span></div>
+								</div>
+							</div>
+							<div class="sequence-footer" hidden>
+								<div class="sequence-controls">
+									<button type="button" aria-label="Previous message" aria-controls="policy-sequence-steps">←</button>
+									<button type="button" aria-label="Next message" aria-controls="policy-sequence-steps">→</button>
+								</div>
+								<p role="status" aria-atomic="true"></p>
+							</div>
+						</figure>
+						<script>
+							(() => {
+								const sequence = document.getElementById('policy-sequence');
+								const participants = sequence.querySelectorAll('[data-person], [data-lane]');
+								const messages = Array.from(sequence.querySelectorAll('.sequence-message'));
+								const footer = sequence.querySelector('.sequence-footer');
+								const [previous, next] = footer.querySelectorAll('button');
+								const status = footer.querySelector('[role="status"]');
+								const explanations = [
+									"Step 1/9 · The observer LLM watches the earlier conversation and tool calls and finds no cause for concern.",
+									"Step 2/9 · Once the observer LLM flags a small part of the interaction, the tool call permission is withdrawn, and it proposes a cancellation.",
+									"Step 3/9: The observer LLM passes on the context and incident to the rule-discussion LLM.",
+									"Step 4/9 · The rule-discussion LLM proposes a requirement and asks the policy reviewer where its boundaries should be.",
+									"Step 5/9 · The policy reviewer clarifies the scope, exceptions, and examples the rule should cover.",
+									"Step 6/9 · The rule-discussion LLM presents the exact wording of the draft for review.",
+									"Step 7/9 · The policy reviewer approves the draft, requests changes, or rejects it. If approved, the English draft is marked as needs_grounding.",
+									"Step 8/9 · The larger task interaction continues after the policy review exchange.",
+									"Step 9/9 · Once the approval, grounding, validation, and promotion gates pass, the rule is added to the versioned policy library.",
+								];
+								let index = 0;
+
+								function highlightMessage(position) {
+									index = Math.max(0, Math.min(position, messages.length - 1));
+									const current = messages[index];
+									const { sender, recipient } = current.dataset;
+									messages.forEach(message => message.classList.toggle('active', message === current));
+									participants.forEach(participant => {
+										const id = participant.dataset.person ?? participant.dataset.lane;
+										participant.classList.toggle('active', id === sender || id === recipient);
+									});
+									status.textContent = explanations[index];
+									previous.disabled = index === 0;
+									next.disabled = index === messages.length - 1;
+								}
+
+								previous.addEventListener('click', () => {
+									highlightMessage(index - 1);
+									if (previous.disabled) next.focus();
+								});
+								next.addEventListener('click', () => {
+									highlightMessage(index + 1);
+									if (next.disabled) previous.focus();
+								});
+								footer.hidden = false;
+								highlightMessage(0);
+							})();
+						</script>
+
 						<h3><strong>Next steps</strong></h3>
 						<p>(incoming soon)</p>
 					</div>

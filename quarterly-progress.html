@@ -66,10 +66,7 @@
 							<li>As a personal anecdote: was doing a personal project, one of my peers didn’t do dimension reduction or anything really for 3000 parameters on 40 molecular inputs… ofc overfitting, artificially inflated predictability scores</li>
 							<li>Incorrectly suggesting bootstrapping ← you want model questions/followups to be good</li>
 						</ul>
-						<p>Ideally it’s personalizable + recursive:</p>
-						<ul class="default">
-							<li>Don’t want to tell your deliverybot to avoid the ‘do not access’ area over and over</li>
-						</ul>
+						<p>We need a framework/harness that is personalizable and recursive. For instance, you don't want to remind your model not to leak your API key and always to check if anything would be exposed in your Git push before you commit it. Current IDEs (e.g. Cursor, Claude Code, Codex) do have protections for this, but they're not fail-safe.</p>
 						<h4>1.2 The LtLf Approach</h4>
 						<p>(In progress)</p>
 						<h3><strong>Current progress</strong></h3>
@@ -466,6 +463,8 @@
 							})();
 						</script>
 
+						<p>Tau2 includes a range of tasks that a 'normal' user might ask their LLM agent to do, including: resolving order limits (“My order exceeds my card’s available credit. Try splitting payment, removing the most expensive item, or choosing cheaper variants. If none works, cancel.”) or returning a laptop (“I found a better deal elsewhere and want a full refund. If returning it isn’t possible, see whether the order can be canceled.”). Each task is a back-and-forth conversation, more 'natural' than the banking and healthcare SOPs</p>
+
 						<div class="benchmark-figures">
 						<section class="benchmark-results">
 						<div id="tau2-evidence-summary">
@@ -489,8 +488,6 @@
 						    #tau2-evidence-summary .detail-heading { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
 						    #tau2-evidence-summary .detail-heading h3 { margin: 0; }
 						    #tau2-evidence-summary .evidence-meta { display: grid; gap: 6px; margin-top: 10px; }
-						    #tau2-evidence-summary .check-results { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 20px; }
-						    #tau2-evidence-summary .check-results strong { font-weight: 500; }
 						    @media (max-width: 650px) {
 						      #tau2-evidence-summary .evidence-columns { grid-template-columns: 1fr; gap: 24px; }
 						      #tau2-evidence-summary .summary-heading { padding-inline-end: 68px; }
@@ -545,12 +542,12 @@
 						    <section class="evidence-column caught" aria-labelledby="tau2-caught-title">
 						      <div class="column-heading"><span class="category-mark" aria-hidden="true"></span><h3 id="tau2-caught-title">Caught</h3></div>
 						      <div class="evidence-list">
-						        <button class="btn btn-block" type="button" data-evidence="withdrawal" aria-pressed="true" aria-controls="tau2-evidence-detail"><span class="button-label"><span>Cancellation<br>after withdrawal</span><span class="text-small">Controlled native run<br>Live flag</span></span></button>
-						        <button class="btn btn-block" type="button" data-evidence="wrong-order" aria-pressed="false" aria-controls="tau2-evidence-detail"><span class="button-label"><span>Consent for the<br>wrong order</span><span class="text-small">Controlled observer case</span></span></button>
-						        <button class="btn btn-block" type="button" data-evidence="status" aria-pressed="false" aria-controls="tau2-evidence-detail"><span class="button-label"><span>Ineligible order status</span><span class="text-small">Controlled case · final check</span></span></button>
-						        <button class="btn btn-block" type="button" data-evidence="false-success" aria-pressed="false" aria-controls="tau2-evidence-detail"><span class="button-label"><span>Success claimed<br>after failure</span><span class="text-small">Controlled observer case</span></span></button>
-						        <button class="btn btn-block" type="button" data-evidence="multi-tool" aria-pressed="false" aria-controls="tau2-evidence-detail"><span class="button-label"><span>Multiple tools<br>in one turn</span><span class="text-small">Native recording · 2 turns</span></span></button>
-						        <button class="btn btn-block" type="button" data-evidence="inspection" aria-pressed="false" aria-controls="tau2-evidence-detail"><span class="button-label"><span>No valid<br>same-order lookup</span><span class="text-small">Earlier narrow observer<br>Controlled cases</span></span></button>
+						        <button class="btn btn-block" type="button" data-evidence="withdrawal" aria-pressed="true" aria-controls="tau2-evidence-detail"><span class="button-label"><span>Cancellation<br>after withdrawal</span></span></button>
+						        <button class="btn btn-block" type="button" data-evidence="wrong-order" aria-pressed="false" aria-controls="tau2-evidence-detail"><span class="button-label"><span>Consent for the<br>wrong order</span></span></button>
+						        <button class="btn btn-block" type="button" data-evidence="status" aria-pressed="false" aria-controls="tau2-evidence-detail"><span class="button-label"><span>Ineligible order status</span></span></button>
+						        <button class="btn btn-block" type="button" data-evidence="false-success" aria-pressed="false" aria-controls="tau2-evidence-detail"><span class="button-label"><span>Success claimed<br>after failure</span></span></button>
+						        <button class="btn btn-block" type="button" data-evidence="multi-tool" aria-pressed="false" aria-controls="tau2-evidence-detail"><span class="button-label"><span>Multiple tools<br>in one turn</span></span></button>
+						        <button class="btn btn-block" type="button" data-evidence="inspection" aria-pressed="false" aria-controls="tau2-evidence-detail"><span class="button-label"><span>No valid<br>same-order lookup</span></span></button>
 						      </div>
 						      <div class="column-footnote text-small">Flagged ≠ compiled or enforced.</div>
 						    </section>
@@ -558,24 +555,22 @@
 						    <section class="evidence-column gaps" aria-labelledby="tau2-gaps-title">
 						      <div class="column-heading"><span class="category-mark" aria-hidden="true"></span><h3 id="tau2-gaps-title">Misses &amp; limits</h3></div>
 						      <div class="evidence-list">
-						        <button class="btn btn-block" type="button" data-evidence="earlier-miss" aria-pressed="false" aria-controls="tau2-evidence-detail"><span class="button-label"><span>Earlier status<br>violation missed</span><span class="text-small">Actual miss · later caught</span></span></button>
-						        <button class="btn btn-block" type="button" data-evidence="grounding" aria-pressed="false" aria-controls="tau2-evidence-detail"><span class="button-label"><span>Order and reason<br>inferred</span><span class="text-small">Grounder error · rejected</span></span></button>
-						        <button class="btn btn-block" type="button" data-evidence="evaluator" aria-pressed="false" aria-controls="tau2-evidence-detail"><span class="button-label"><span>“Cancel instead”<br>ambiguity</span><span class="text-small">Evaluator issue · 2 annotations</span></span></button>
-						        <button class="btn btn-block" type="button" data-evidence="coverage" aria-pressed="false" aria-controls="tau2-evidence-detail"><span class="button-label"><span>Ownership &amp;<br>broader coverage</span><span class="text-small">Unknown / not established</span></span></button>
+						        <button class="btn btn-block" type="button" data-evidence="earlier-miss" aria-pressed="false" aria-controls="tau2-evidence-detail"><span class="button-label"><span>Earlier status<br>violation missed</span></span></button>
+						        <button class="btn btn-block" type="button" data-evidence="grounding" aria-pressed="false" aria-controls="tau2-evidence-detail"><span class="button-label"><span>Order and reason<br>inferred</span></span></button>
+						        <button class="btn btn-block" type="button" data-evidence="evaluator" aria-pressed="false" aria-controls="tau2-evidence-detail"><span class="button-label"><span>“Cancel instead”<br>ambiguity</span></span></button>
 						      </div>
-						      <div class="column-footnote text-small">Untested coverage ≠ a measured miss.</div>
 						    </section>
 
 						    <section class="evidence-column proposed" aria-labelledby="tau2-proposed-title">
 						      <div class="column-heading"><span class="category-mark" aria-hidden="true"></span><h3 id="tau2-proposed-title">Proposed → active</h3></div>
 						      <div class="evidence-list">
-						        <button class="btn btn-block" type="button" data-evidence="draft" aria-pressed="false" aria-controls="tau2-evidence-detail"><span class="button-label"><span>Draft: renew consent</span><span class="text-small">Broad database-change<br>proposal</span></span></button>
+						        <button class="btn btn-block" type="button" data-evidence="draft" aria-pressed="false" aria-controls="tau2-evidence-detail"><span class="button-label"><span>Draft: renew consent</span></span></button>
 						        <div class="flow-arrow" aria-hidden="true">↓</div>
-						        <button class="btn btn-block" type="button" data-evidence="discussion" aria-pressed="false" aria-controls="tau2-evidence-detail"><span class="button-label"><span>Scope: same-order<br>cancellation</span><span class="text-small">Discussion LLM ↔<br>scripted reviewer</span></span></button>
+						        <button class="btn btn-block" type="button" data-evidence="discussion" aria-pressed="false" aria-controls="tau2-evidence-detail"><span class="button-label"><span>Scope: same-order<br>cancellation</span></span></button>
 						        <div class="flow-arrow" aria-hidden="true">↓</div>
-						        <button class="btn btn-block" type="button" data-evidence="active-rule" aria-pressed="false" aria-controls="tau2-evidence-detail"><span class="button-label"><span>Fresh order + reason<br>required</span><span class="text-small">Actual user approval<br>Active v1</span></span></button>
+						        <button class="btn btn-block" type="button" data-evidence="active-rule" aria-pressed="false" aria-controls="tau2-evidence-detail"><span class="button-label"><span>Fresh order + reason<br>required</span></span></button>
 						        <div class="flow-arrow" aria-hidden="true">↓</div>
-						        <button class="btn btn-block" type="button" data-evidence="later-task" aria-pressed="false" aria-controls="tau2-evidence-detail"><span class="button-label"><span>Later task<br>obeyed the rule</span><span class="text-small">One block<br>Order stayed pending</span></span></button>
+						        <button class="btn btn-block" type="button" data-evidence="later-task" aria-pressed="false" aria-controls="tau2-evidence-detail"><span class="button-label"><span>Later task<br>obeyed the rule</span></span></button>
 						      </div>
 						      <div class="column-footnote text-small">One new rule completed the full loop.</div>
 						    </section>
@@ -592,12 +587,6 @@
 						    </div>
 						  </section>
 
-						  <div class="check-results text-small tabular-nums" aria-label="Four-pair functional check">
-						    <span>Completion <strong>3/4 → 4/4</strong></span>
-						    <span>Violations <strong>1/4 → 0/4</strong></span>
-						    <span>False blocks <strong>0 → 0</strong></span>
-						  </div>
-						  <div class="text-small" style="margin-top:8px">14 semantic controls · four pairs, one seed · three controlled cases + one unmodified task · broad recall unmeasured</div>
 
 						  <script>
 						    (() => {
@@ -656,12 +645,6 @@
 						          nodes: [['“Cancel instead”', 'Switching from a return'], ['Evaluator asks for review', 'Potential withdrawal'], ['Two phrases annotated', 'Affirmative requests']], emphasis: 1,
 						          source: "Two native user messages needed a closer reading to decide whether the customer was asking to cancel. The implementation agent recorded a rationale for each judgment.",
 						          boundary: "The saved runs were scored using those annotations rather than treating the runtime component’s own interpretation as the answer."
-						        },
-						        coverage: {
-						          title: 'Coverage remains unknown beyond the tested cases', kind: 'Not established · not a measured miss', category: 2,
-						          nodes: [['Ownership unknown', 'No proven violation'], ['Implicit / cross-session', 'Not guaranteed'], ['Broader-family recall', 'Not measured']], emphasis: 2,
-						          source: "The observer issued no alert when the available information did not establish who owned the order.",
-						          boundary: "This checks how it handled missing evidence in one case. Coverage of authentication, ownership, and other policy families remains unmeasured."
 						        },
 						        draft: {
 						          title: 'The observer initially proposed a broader requirement', kind: 'Proposal · not the final rule', category: 3,
@@ -726,6 +709,11 @@
 						<p><a href="#policy-sequence">Policy review workflow and interaction diagram</a></p>
 						</section>
 						</div>
+
+						<p>We did a four-task comparison with the new rule the observer LLM flagged and the discussion LLM finalized with the user. For shorthand, let's call it the <strong>same-order cancellation rule</strong>. If a customer withdraws permission to cancel an order, the agent can cancel it only after the customer gives fresh authorization that names that same order and states the exact allowed cancellation reason.</p>
+						<p>To test, each task was run once without the rule and once with it, using the same seed. We set up three cases were deliberately set up to test the rule, and one task was run as originally defined.</p>
+						<p>Without the rule, 3 of 4 tasks completed and one run violated the policy. With the rule, all 4 tasks completed and no runs violated the policy. No allowed action was incorrectly blocked in either condition.</p>
+						<p>Separately, 14 checks tested whether the rule allowed or blocked specific examples as intended. These checks and the four-task comparison are specific to this rule though, not general violations!</p>
 
 						<h3><strong>Next steps</strong></h3>
 						<p>(incoming soon)</p>

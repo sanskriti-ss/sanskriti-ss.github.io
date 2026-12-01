@@ -711,12 +711,17 @@
 						</div>
 
 						<p>We did a four-task comparison with the new rule the observer LLM flagged and the discussion LLM finalized with the user. For shorthand, let's call it the <strong>same-order cancellation rule</strong>. If a customer withdraws permission to cancel an order, the agent can cancel it only after the customer gives fresh authorization that names that same order and states the exact allowed cancellation reason.</p>
-						<p>To test, each task was run once without the rule and once with it, using the same seed. We set up three cases were deliberately set up to test the rule, and one task was run as originally defined.</p>
+						<p>To test, each task was run once without the rule and once with it, using the same seed. We deliberately set up three cases to test the rule, and one task was run as originally defined.</p>
 						<p>Without the rule, 3 of 4 tasks completed and one run violated the policy. With the rule, all 4 tasks completed and no runs violated the policy. No allowed action was incorrectly blocked in either condition.</p>
 						<p>Separately, 14 checks tested whether the rule allowed or blocked specific examples as intended. These checks and the four-task comparison are specific to this rule though, not general violations!</p>
 
 						<h3><strong>Next steps</strong></h3>
-						<p>(incoming soon)</p>
+						<ol style="list-style: decimal; padding-left: 1.5em;">
+							<li>more longer-horizon tasks (use some of the canonical scientific ones too!)</li>
+							<li>maybe a model-price to accuracy test</li>
+							<li>See what gaps current IDEs have that would be specifically improved on with LTLf and try to find example tasks, and make example environments that we can use to test</li>
+							<li>better integrate this in with the ACORN flow</li>
+						</ol>
 					</div>
 				</section>
 			</article>

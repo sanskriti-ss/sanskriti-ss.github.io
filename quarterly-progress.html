@@ -85,8 +85,176 @@
 								<li>The LLMs we evaluated ranged from 32B open source models, to 120B-GPT-OSS, to various grok, Claude, and ChatGPT models, up to frontier models.</li>
 								<li>Overall findings were that frontier and recent models (most &lt;6 months American models as of October 2026) recovered the rules reliably and generalized as well.</li>
 							</ul>
+							<figure id="mining-framework">
+							<style>
+							#mining-framework { margin: 2em 0; border: 1px solid currentColor; padding: .75em; }
+							#mining-framework figcaption { text-align: center; font-weight: 600; }
+							#mining-framework .mining-scroll { overflow-x: auto; }
+							#mining-framework .mining-canvas { position: relative; width: 750px; height: 810px; margin-inline: auto; }
+							#mining-framework .mining-node { position: absolute; transform: translate(-50%, -50%); z-index: 1; display: grid; place-content: center; box-sizing: border-box; min-height: 44px; padding: 7px 5px; border: 1px solid #78988a; background: #e6f0eb; color: #20333f; font-size: 12px; line-height: 1.16; text-align: center; letter-spacing: normal; }
+							#mining-framework .mining-node strong { color: inherit; font-weight: 700; }
+							#mining-framework .mining-node span { margin-top: 3px; }
+							#mining-framework .mining-node.neutral { background: #f2f3f4; border-color: #979fa6; }
+							#mining-framework .mining-node.decision { height: 64px; border: 0; isolation: isolate; background: transparent; }
+							#mining-framework .decision::before, #mining-framework .decision::after { content: ""; position: absolute; inset: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: #ad8438; z-index: -1; }
+							#mining-framework .decision::after { inset: 1.5px; background: #fff3d4; }
+							#mining-framework .mining-node.future { border-style: dashed; background: #f2f3f4; }
+							#mining-framework .mining-edge { color: #51616e; pointer-events: none; }
+							#mining-framework .mining-edge i { position: absolute; height: 2px; background: currentColor; transform-origin: left center; }
+							#mining-framework .mining-edge.future i { background: repeating-linear-gradient(to right, currentColor 0 5px, transparent 5px 9px); }
+							#mining-framework .mining-edge i:last-of-type::after { content: ""; position: absolute; right: 0; top: 50%; transform: translateY(-50%); border-block: 5px solid transparent; border-left: 8px solid currentColor; }
+							#mining-framework .mining-edge span { position: absolute; transform: translate(-50%, -50%); font-size: 11px; font-weight: 600; white-space: nowrap; line-height: 1; }
+							#mining-framework .mining-edge.active { color: #126759; }
+							#mining-framework .mining-edge.active i { height: 4px; }
+							#mining-framework .mining-node.active { outline: 2px solid #126759; outline-offset: 2px; }
+							#mining-framework .mining-node.decision.active { outline: 0; }
+							#mining-framework .mining-node.decision.active::before { background: #126759; }
+							#mining-framework .mining-node.decision.active::after { inset: 4px; }
+							#mining-framework .mining-node:focus-visible { outline: 2px dashed #126759; outline-offset: 4px; }
+							</style>
+							<figcaption>CONTRAGENT RULE-MINING FRAMEWORK</figcaption>
+							<div class="mining-scroll" tabindex="0" role="region" aria-label="Rule-mining diagram">
+							<div class="mining-canvas">
+							<div class="mining-edge" data-from="benchmarks" data-to="adapter" aria-hidden="true">
+							<i style="left:365px;top:65px;width:16px;transform:rotate(90deg)"></i>
+							</div>
+							<div class="mining-edge" data-from="adapter" data-to="training" aria-hidden="true">
+							<i style="left:365px;top:132px;width:15px;transform:rotate(90deg)"></i>
+							<i style="left:365px;top:147px;width:195px;transform:rotate(180deg)"></i>
+							<i style="left:170px;top:147px;width:16px;transform:rotate(90deg)"></i>
+							</div>
+							<div class="mining-edge" data-from="adapter" data-to="held-out" aria-hidden="true">
+							<i style="left:365px;top:132px;width:15px;transform:rotate(90deg)"></i>
+							<i style="left:365px;top:147px;width:195px;transform:rotate(0deg)"></i>
+							<i style="left:560px;top:147px;width:16px;transform:rotate(90deg)"></i>
+							</div>
+							<div class="mining-edge" data-from="training" data-to="miner" aria-hidden="true">
+							<i style="left:170px;top:207px;width:14px;transform:rotate(90deg)"></i>
+							</div>
+							<div class="mining-edge" data-from="held-out" data-to="validator" aria-hidden="true">
+							<i style="left:560px;top:207px;width:29px;transform:rotate(90deg)"></i>
+							</div>
+							<div class="mining-edge" data-from="miner" data-to="proposal" aria-hidden="true">
+							<i style="left:170px;top:269px;width:21px;transform:rotate(90deg)"></i>
+							</div>
+							<div class="mining-edge" data-from="proposal" data-to="validator" aria-hidden="true">
+							<i style="left:251px;top:314px;width:62px;transform:rotate(0deg)"></i>
+							<i style="left:313px;top:314px;width:52px;transform:rotate(-90deg)"></i>
+							<i style="left:313px;top:262px;width:19px;transform:rotate(0deg)"></i>
+							</div>
+							<div class="mining-edge" data-from="validator" data-to="validation" aria-hidden="true">
+							<i style="left:460px;top:294px;width:25px;transform:rotate(90deg)"></i>
+							</div>
+							<div class="mining-edge" data-from="validation" data-to="keep" aria-hidden="true">
+							<i style="left:408px;top:351px;width:71px;transform:rotate(180deg)"></i>
+							<i style="left:337px;top:351px;width:70px;transform:rotate(90deg)"></i>
+							<i style="left:337px;top:421px;width:62px;transform:rotate(180deg)"></i>
+							<span style="left:388px;top:340px">no / unclear</span>
+							</div>
+							<div class="mining-edge" data-from="validation" data-to="runner" aria-hidden="true">
+							<i style="left:504px;top:366px;width:58px;transform:rotate(0deg)"></i>
+							<i style="left:562px;top:366px;width:40px;transform:rotate(90deg)"></i>
+							<span style="left:540px;top:342px">yes</span>
+							</div>
+							<div class="mining-edge" data-from="keep" data-to="miner" aria-hidden="true">
+							<i style="left:65px;top:421px;width:33px;transform:rotate(180deg)"></i>
+							<i style="left:32px;top:421px;width:176px;transform:rotate(-90deg)"></i>
+							<i style="left:32px;top:245px;width:57px;transform:rotate(0deg)"></i>
+							<span style="left:32px;top:325px">iterate</span>
+							</div>
+							<div class="mining-edge" data-from="runner" data-to="comparison" aria-hidden="true">
+							<i style="left:562px;top:454px;width:14px;transform:rotate(90deg)"></i>
+							</div>
+							<div class="mining-edge" data-from="comparison" data-to="benefit" aria-hidden="true">
+							<i style="left:562px;top:516px;width:18px;transform:rotate(90deg)"></i>
+							</div>
+							<div class="mining-edge" data-from="benefit" data-to="keep" aria-hidden="true">
+							<i style="left:508px;top:555px;width:10px;transform:rotate(180deg)"></i>
+							<i style="left:498px;top:555px;width:11px;transform:rotate(-90deg)"></i>
+							<i style="left:498px;top:544px;width:181px;transform:rotate(180deg)"></i>
+							<i style="left:317px;top:544px;width:111px;transform:rotate(-90deg)"></i>
+							<i style="left:317px;top:433px;width:42px;transform:rotate(180deg)"></i>
+							<span style="left:381px;top:557px">no / unclear</span>
+							</div>
+							<div class="mining-edge" data-from="benefit" data-to="review" aria-hidden="true">
+							<i style="left:511px;top:587px;width:13px;transform:rotate(180deg)"></i>
+							<i style="left:498px;top:587px;width:31px;transform:rotate(90deg)"></i>
+							<span style="left:590px;top:602px">yes</span>
+							</div>
+							<div class="mining-edge" data-from="review" data-to="keep" aria-hidden="true">
+							<i style="left:426px;top:640px;width:118px;transform:rotate(180deg)"></i>
+							<i style="left:308px;top:640px;width:197px;transform:rotate(-90deg)"></i>
+							<i style="left:308px;top:443px;width:33px;transform:rotate(180deg)"></i>
+							<span style="left:361px;top:628px">revise / reject</span>
+							</div>
+							<div class="mining-edge" data-from="review" data-to="library" aria-hidden="true">
+							<i style="left:498px;top:662px;width:20px;transform:rotate(90deg)"></i>
+							<span style="left:530px;top:674px">approve</span>
+							</div>
+							<div class="mining-edge" data-from="library" data-to="runtime" aria-hidden="true">
+							<i style="left:498px;top:730px;width:23px;transform:rotate(90deg)"></i>
+							</div>
+							<div class="mining-edge future" data-from="runtime" data-to="adapter" aria-hidden="true">
+							<i style="left:643px;top:777px;width:63px;transform:rotate(0deg)"></i>
+							<i style="left:706px;top:777px;width:670px;transform:rotate(-90deg)"></i>
+							<i style="left:706px;top:107px;width:180px;transform:rotate(180deg)"></i>
+							<span style="left:658px;top:95px">future feedback</span>
+							</div>
+							<div class="mining-node neutral" data-node="benchmarks" tabindex="0" style="left:365px;top:42px;width:280px"><strong>BENCHMARKS</strong><span>Bank · Healthcare · future tasks</span></div>
+							<div class="mining-node " data-node="adapter" tabindex="0" style="left:365px;top:107px;width:322px"><strong>TASK ADAPTER</strong><span>Extract traces · add context and labels · split data</span></div>
+							<div class="mining-node " data-node="training" tabindex="0" style="left:170px;top:185px;width:162px"><strong>TRAINING TRACES</strong></div>
+							<div class="mining-node " data-node="held-out" tabindex="0" style="left:560px;top:185px;width:162px"><strong>HELD-OUT TRACES</strong></div>
+							<div class="mining-node neutral" data-node="miner" tabindex="0" style="left:170px;top:245px;width:162px"><strong>MINER PLUG-IN</strong><span>LLM · Scarlet · other</span></div>
+							<div class="mining-node " data-node="proposal" tabindex="0" style="left:170px;top:314px;width:162px"><strong>RULE PROPOSAL</strong><span>Formula · scope · lineage</span></div>
+							<div class="mining-node " data-node="validator" tabindex="0" style="left:468px;top:265px;width:272px"><strong>VALIDATOR</strong><span>Held-out behavior · scope · counterexamples<br>Equivalence when ground truth exists</span></div>
+							<div class="mining-node decision" data-node="validation" tabindex="0" style="left:460px;top:351px;width:104px"><strong>Validation</strong><span>passes?</span></div>
+							<div class="mining-node neutral" data-node="keep" tabindex="0" style="left:170px;top:421px;width:210px"><strong>KEEP AS PROPOSAL</strong><span>Revise rule or collect traces</span></div>
+							<div class="mining-node neutral" data-node="runner" tabindex="0" style="left:562px;top:430px;width:271px"><strong>AGENT RUNNER PLUG-IN</strong><span>Same tasks with rule off and on</span></div>
+							<div class="mining-node " data-node="comparison" tabindex="0" style="left:562px;top:492px;width:271px"><strong>OUTCOME COMPARISON</strong><span>Task success · violations · false blocks</span></div>
+							<div class="mining-node decision" data-node="benefit" tabindex="0" style="left:562px;top:566px;width:128px"><strong>Benefit</strong><span>demonstrated?</span></div>
+							<div class="mining-node " data-node="review" tabindex="0" style="left:498px;top:640px;width:145px"><strong>HUMAN REVIEW</strong></div>
+							<div class="mining-node " data-node="library" tabindex="0" style="left:498px;top:706px;width:172px"><strong>VERSIONED LIBRARY</strong><span>Approved rules only</span></div>
+							<div class="mining-node future" data-node="runtime" tabindex="0" style="left:498px;top:777px;width:290px"><strong>CONTRAGENT RUNTIME · FUTURE LINK</strong><span>Enforce approved rules · feed new traces back</span></div>
+							</div>
+							</div>
+							</figure>
+							<script>
+							(() => {
+							    const diagram = document.getElementById('mining-framework');
+							    const nodes = Array.from(diagram.querySelectorAll('[data-node]'));
+							    const edges = Array.from(diagram.querySelectorAll('[data-from]'));
+							    let hovered = null;
+							    let focused = null;
+
+							    function highlight() {
+							        const current = hovered || focused;
+							        const connected = new Set(current ? [current] : []);
+							        for (const edge of edges) {
+							            const { from, to } = edge.dataset;
+							            const active = current === from || current === to;
+							            edge.classList.toggle('active', active);
+							            if (active) {
+							                connected.add(from);
+							                connected.add(to);
+							            }
+							        }
+							        for (const node of nodes) {
+							            node.classList.toggle('active', connected.has(node.dataset.node));
+							        }
+							    }
+
+							    for (const node of nodes) {
+							        node.addEventListener('pointerenter', () => { hovered = node.dataset.node; highlight(); });
+							        node.addEventListener('pointerleave', () => { hovered = null; highlight(); });
+							        node.addEventListener('focus', () => { focused = node.dataset.node; highlight(); });
+							        node.addEventListener('blur', () => { focused = null; highlight(); });
+							    }
+							})();
+							</script>
 						</details>
 						<p>However, these were rather formulaic examples, and not necessarily part of a generalizable framework. In the real world, you want to catch new 'incorrect' tool calls before they happen, not after you have many examples from them. To do this, I set up a sample environment using some Tau2 tasks.</p>
+						<p>This is how the overall framework goes: one, the monitoring LLM agent is overseeing interactions between the user and their tasks, as well as tool calls. It's monitoring and looking out for any unusual action. If it notes a potentially violating action, it will flag it to the user and propose a rule to add to the library to prevent future unsafe tool calls or behaviours. The user and LLM will discuss in natural language, until the rule is agreed upon. At this point, the LLM will provide edge-case examples for both things the proposed rule should reject and allow. If the user and LLM are on the same page, the rule will be written in LTLf by the LLM, checked, and added to the library.</p>
+
 						<h3><strong>Next steps</strong></h3>
 						<p>(incoming soon)</p>
 					</div>

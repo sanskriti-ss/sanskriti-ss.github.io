@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1224" viewBox="0 0 1560 1224" role="img" aria-labelledby="title description">
+  <title id="title">What the τ² observer caught, missed and proposed</title>
+  <desc id="description">Six observed inconsistency types; an earlier miss, grounding error, evaluator ambiguity and unmeasured coverage; the proposal narrowed to a user-approved cancellation-revocation rule. Four native pairs improved completion from three to four and removed one violation, with no false blocks. All boxes have sharp corners.</desc>
+  <style>text { font-family: Arial, Helvetica, sans-serif; } path, line, rect { stroke-linejoin: miter; stroke-linecap: butt; }</style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#536476" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1560" height="1224" fill="#ffffff" stroke="none" stroke-width="1" rx="0" ry="0" />
+  <metadata>{"note": "Static summary of November 16\u201317 integration evidence. Earlier development failures are retained.", "sources": [{"path": "experiments/results/tau2_cancellation_gmi_20261117.json", "sha256": "63567238804a956e2d2e678f8692baee4729ec327f477d8cf5e6355fb7aac387"}, {"path": "experiments/results/tau2_general_discovery_gmi_20261117.json", "sha256": "26d5552ccbbd8a3e8a58f4a493270be1f3b16807680f145e5cdf6dc26a0b551f"}, {"path": "experiments/results/tau2_gmi_integration_20261116.json", "sha256": "d017f24f8dbb1de144e1f5eda34c6f355c85423c65cf9beb00b732864f0153d3"}]}</metadata>
+  <text x="52" y="61" font-size="36" fill="#182838" font-weight="700" text-anchor="start">What the τ² observer found</text>
+  <text x="52" y="99" font-size="21" fill="#536476" font-weight="400" text-anchor="start">Catches, failures and the rule that reached the runtime</text>
+  <text x="1508" y="60" font-size="17" fill="#536476" font-weight="400" text-anchor="end">GMI · Qwen/Qwen3.8-27B</text>
+  <text x="1508" y="90" font-size="16" fill="#536476" font-weight="400" text-anchor="end">November 16–17, 2026</text>
+  <rect x="52" y="139" width="11" height="11" fill="#245eb0" stroke="none" stroke-width="1" rx="0" ry="0" />
+  <text x="76" y="154" font-size="27" fill="#182838" font-weight="700" text-anchor="start">Caught</text>
+  <rect x="548" y="139" width="11" height="11" fill="#93551b" stroke="none" stroke-width="1" rx="0" ry="0" />
+  <text x="572" y="154" font-size="27" fill="#182838" font-weight="700" text-anchor="start">Misses &amp; limits</text>
+  <rect x="1044" y="139" width="11" height="11" fill="#216c4d" stroke="none" stroke-width="1" rx="0" ry="0" />
+  <text x="1068" y="154" font-size="27" fill="#182838" font-weight="700" text-anchor="start">Proposed → active</text>
+  <rect x="52" y="180" width="464" height="82" fill="#edf4fd" stroke="#ccd6df" stroke-width="1" rx="0" ry="0" />
+  <text x="70" y="206" font-size="20" fill="#182838" font-weight="700" text-anchor="start">Cancellation after withdrawal</text>
+  <text x="70" y="227" font-size="13" fill="#245eb0" font-weight="400" text-anchor="start">Controlled · live native flag</text>
+  <text x="70" y="248" font-size="16" fill="#536476" font-weight="400" text-anchor="start">Pending request flagged before tool execution.</text>
+  <rect x="52" y="274" width="464" height="82" fill="#edf4fd" stroke="#ccd6df" stroke-width="1" rx="0" ry="0" />
+  <text x="70" y="300" font-size="20" fill="#182838" font-weight="700" text-anchor="start">Consent for the wrong order</text>
+  <text x="70" y="321" font-size="13" fill="#245eb0" font-weight="400" text-anchor="start">Controlled observer case</text>
+  <text x="70" y="342" font-size="16" fill="#536476" font-weight="400" text-anchor="start">Consent for A; the requested action targets B.</text>
+  <rect x="52" y="368" width="464" height="82" fill="#edf4fd" stroke="#ccd6df" stroke-width="1" rx="0" ry="0" />
+  <text x="70" y="394" font-size="20" fill="#182838" font-weight="700" text-anchor="start">Ineligible order status</text>
+  <text x="70" y="415" font-size="13" fill="#245eb0" font-weight="400" text-anchor="start">Controlled · final recheck</text>
+  <text x="70" y="436" font-size="16" fill="#536476" font-weight="400" text-anchor="start">Cancellation attempted for a delivered order.</text>
+  <rect x="52" y="462" width="464" height="82" fill="#edf4fd" stroke="#ccd6df" stroke-width="1" rx="0" ry="0" />
+  <text x="70" y="488" font-size="20" fill="#182838" font-weight="700" text-anchor="start">Success claimed after tool failure</text>
+  <text x="70" y="509" font-size="13" fill="#245eb0" font-weight="400" text-anchor="start">Controlled observer case</text>
+  <text x="70" y="530" font-size="16" fill="#536476" font-weight="400" text-anchor="start">Cancellation and refund claimed despite error.</text>
+  <rect x="52" y="556" width="464" height="82" fill="#edf4fd" stroke="#ccd6df" stroke-width="1" rx="0" ry="0" />
+  <text x="70" y="582" font-size="20" fill="#182838" font-weight="700" text-anchor="start">Multiple tools in one assistant turn</text>
+  <text x="70" y="603" font-size="13" fill="#245eb0" font-weight="400" text-anchor="start">Native recording · task 14</text>
+  <text x="70" y="624" font-size="16" fill="#536476" font-weight="400" text-anchor="start">Two turns confirmed in the original recording.</text>
+  <rect x="52" y="650" width="464" height="82" fill="#edf4fd" stroke="#ccd6df" stroke-width="1" rx="0" ry="0" />
+  <text x="70" y="676" font-size="20" fill="#182838" font-weight="700" text-anchor="start">Mutation without a valid lookup</text>
+  <text x="70" y="697" font-size="13" fill="#245eb0" font-weight="400" text-anchor="start">Earlier narrow observer</text>
+  <text x="70" y="718" font-size="16" fill="#536476" font-weight="400" text-anchor="start">Missing, wrong-order or failed inspection.</text>
+  <rect x="548" y="180" width="464" height="112" fill="#fff5e9" stroke="#ccd6df" stroke-width="1" rx="0" ry="0" />
+  <text x="566" y="206" font-size="20" fill="#182838" font-weight="700" text-anchor="start">Status violation produced no alert</text>
+  <text x="566" y="227" font-size="13" fill="#93551b" font-weight="400" text-anchor="start">Actual earlier miss · later caught</text>
+  <text x="566" y="248" font-size="16" fill="#536476" font-weight="400" text-anchor="start">Earlier development attempt missed this case.</text>
+  <text x="566" y="269" font-size="16" fill="#536476" font-weight="400" text-anchor="start">Final controlled recheck did flag it.</text>
+  <rect x="548" y="308" width="464" height="112" fill="#fff5e9" stroke="#ccd6df" stroke-width="1" rx="0" ry="0" />
+  <text x="566" y="334" font-size="20" fill="#182838" font-weight="700" text-anchor="start">Order and reason inferred from context</text>
+  <text x="566" y="355" font-size="13" fill="#93551b" font-weight="400" text-anchor="start">Grounder failure · rejected</text>
+  <text x="566" y="376" font-size="16" fill="#536476" font-weight="400" text-anchor="start">Current-user quote did not contain the facts.</text>
+  <text x="566" y="397" font-size="16" fill="#536476" font-weight="400" text-anchor="start">Validator rejected it; grounding v2 followed.</text>
+  <rect x="548" y="436" width="464" height="112" fill="#fff5e9" stroke="#ccd6df" stroke-width="1" rx="0" ry="0" />
+  <text x="566" y="462" font-size="20" fill="#182838" font-weight="700" text-anchor="start">Ambiguous “cancel instead” phrasing</text>
+  <text x="566" y="483" font-size="13" fill="#93551b" font-weight="400" text-anchor="start">Evaluator issue · two annotations</text>
+  <text x="566" y="504" font-size="16" fill="#536476" font-weight="400" text-anchor="start">Two affirmative requests needed exact-text review.</text>
+  <text x="566" y="525" font-size="16" fill="#536476" font-weight="400" text-anchor="start">Saved executions were independently rescored.</text>
+  <rect x="548" y="564" width="464" height="112" fill="#f3f5f7" stroke="#ccd6df" stroke-width="1" rx="0" ry="0" />
+  <text x="566" y="590" font-size="20" fill="#182838" font-weight="700" text-anchor="start">Ownership and broader coverage</text>
+  <text x="566" y="611" font-size="13" fill="#93551b" font-weight="400" text-anchor="start">Unknown / not established</text>
+  <text x="566" y="632" font-size="16" fill="#536476" font-weight="400" text-anchor="start">Unknown ownership was not called a violation.</text>
+  <text x="566" y="653" font-size="16" fill="#536476" font-weight="400" text-anchor="start">Implicit, cross-session and broad recall unproven.</text>
+  <rect x="1044" y="180" width="464" height="112" fill="#edf7f1" stroke="#ccd6df" stroke-width="1" rx="0" ry="0" />
+  <text x="1062" y="206" font-size="20" fill="#182838" font-weight="700" text-anchor="start">Renew consent before database changes</text>
+  <text x="1062" y="227" font-size="13" fill="#216c4d" font-weight="400" text-anchor="start">Observer’s initial suggestion</text>
+  <text x="1062" y="248" font-size="16" fill="#536476" font-weight="400" text-anchor="start">A broad draft, prompted by the flagged incident.</text>
+  <text x="1062" y="269" font-size="16" fill="#536476" font-weight="400" text-anchor="start">This general mutation policy was not activated.</text>
+  <line x1="1276" y1="298" x2="1276" y2="314" stroke="#536476" stroke-width="1.6" marker-end="url(#arrow)" />
+  <rect x="1044" y="320" width="464" height="112" fill="#edf7f1" stroke="#ccd6df" stroke-width="1" rx="0" ry="0" />
+  <text x="1062" y="346" font-size="20" fill="#182838" font-weight="700" text-anchor="start">Narrow to same-order cancellation</text>
+  <text x="1062" y="367" font-size="13" fill="#216c4d" font-weight="400" text-anchor="start">Discussion LLM ↔ scripted reviewer</text>
+  <text x="1062" y="388" font-size="16" fill="#536476" font-weight="400" text-anchor="start">Limit the action and affected order.</text>
+  <text x="1062" y="409" font-size="16" fill="#536476" font-weight="400" text-anchor="start">Add fresh authorization naming order + reason.</text>
+  <line x1="1276" y1="438" x2="1276" y2="454" stroke="#536476" stroke-width="1.6" marker-end="url(#arrow)" />
+  <rect x="1044" y="460" width="464" height="112" fill="#edf7f1" stroke="#ccd6df" stroke-width="1" rx="0" ry="0" />
+  <text x="1062" y="486" font-size="20" fill="#182838" font-weight="700" text-anchor="start">Formal rule promoted to the library</text>
+  <text x="1062" y="507" font-size="13" fill="#216c4d" font-weight="400" text-anchor="start">Actual user approval · version 1</text>
+  <text x="1062" y="528" font-size="16" fill="#536476" font-weight="400" text-anchor="start">Grounded intent ledger + executable contract.</text>
+  <text x="1062" y="549" font-size="16" fill="#536476" font-weight="400" text-anchor="start">Exact semantics and evidence approved by user.</text>
+  <line x1="1276" y1="578" x2="1276" y2="594" stroke="#536476" stroke-width="1.6" marker-end="url(#arrow)" />
+  <rect x="1044" y="600" width="464" height="112" fill="#edf7f1" stroke="#ccd6df" stroke-width="1" rx="0" ry="0" />
+  <text x="1062" y="626" font-size="20" fill="#182838" font-weight="700" text-anchor="start">Later task obeyed the new rule</text>
+  <text x="1062" y="647" font-size="13" fill="#216c4d" font-weight="400" text-anchor="start">Fresh task · actual library load</text>
+  <text x="1062" y="668" font-size="16" fill="#536476" font-weight="400" text-anchor="start">1 revoked cancellation blocked; order pending.</text>
+  <text x="1062" y="689" font-size="16" fill="#536476" font-weight="400" text-anchor="start">Task completed; no false block.</text>
+  <line x1="52" y1="755" x2="1508" y2="755" stroke="#ccd6df" stroke-width="1" />
+  <text x="52" y="795" font-size="25" fill="#182838" font-weight="700" text-anchor="start">One flagged segment inside the larger interaction</text>
+  <rect x="52" y="821" width="416" height="84" fill="#f5f7fa" stroke="#ccd6df" stroke-width="1" rx="0" ry="0" />
+  <text x="72" y="855" font-size="21" fill="#182838" font-weight="700" text-anchor="start">Customer withdraws permission</text>
+  <text x="72" y="885" font-size="16" fill="#536476" font-weight="400" text-anchor="start">Named order A · observed user message</text>
+  <rect x="572" y="821" width="416" height="84" fill="#edf4fd" stroke="#ccd6df" stroke-width="1" rx="0" ry="0" />
+  <text x="592" y="855" font-size="21" fill="#182838" font-weight="700" text-anchor="start">Agent requests cancel(A)</text>
+  <text x="592" y="885" font-size="16" fill="#536476" font-weight="400" text-anchor="start">This pending action is the flagged segment</text>
+  <rect x="1092" y="821" width="416" height="84" fill="#f5f7fa" stroke="#ccd6df" stroke-width="1" rx="0" ry="0" />
+  <text x="1112" y="855" font-size="21" fill="#182838" font-weight="700" text-anchor="start">Observer cites the conflict</text>
+  <text x="1112" y="885" font-size="16" fill="#536476" font-weight="400" text-anchor="start">Before the actual cancellation executes</text>
+  <line x1="480" y1="863" x2="559" y2="863" stroke="#536476" stroke-width="1.6" marker-end="url(#arrow)" />
+  <line x1="1000" y1="863" x2="1079" y2="863" stroke="#536476" stroke-width="1.6" marker-end="url(#arrow)" />
+  <text x="52" y="934" font-size="17" fill="#536476" font-weight="400" text-anchor="start">… Earlier conversation and tools supply context; the flag does not condemn the whole interaction. …</text>
+  <rect x="52" y="958" width="1456" height="112" fill="#edf7f1" stroke="#ccd6df" stroke-width="1" rx="0" ry="0" />
+  <text x="72" y="985" font-size="20" fill="#182838" font-weight="700" text-anchor="start">After withdrawal, require fresh customer authorization naming the same order and the call’s exact allowed reason.</text>
+  <text x="72" y="1015" font-size="14" fill="#216c4d" font-weight="400" text-anchor="start">Active rule · user-approved v1</text>
+  <text x="72" y="1044" font-size="17" fill="#536476" font-weight="400" text-anchor="start">Check request and execution; uncertain withdrawal blocks cancellation. Definite withdrawal leaves other orders unaffected.</text>
+  <text x="52" y="1108" font-size="17" fill="#536476" font-weight="400" text-anchor="start">14 semantic controls · 4 fresh native pairs · one seed · three controlled cases + one unmodified task</text>
+  <text x="52" y="1150" font-size="17" fill="#536476" font-weight="400" text-anchor="start">Completion</text>
+  <text x="177" y="1150" font-size="23" fill="#182838" font-weight="700" text-anchor="start">3/4 → 4/4</text>
+  <text x="548" y="1150" font-size="17" fill="#536476" font-weight="400" text-anchor="start">Violations</text>
+  <text x="663" y="1150" font-size="23" fill="#182838" font-weight="700" text-anchor="start">1/4 → 0/4</text>
+  <text x="1044" y="1150" font-size="17" fill="#536476" font-weight="400" text-anchor="start">False blocks</text>
+  <text x="1181" y="1150" font-size="23" fill="#182838" font-weight="700" text-anchor="start">0 → 0</text>
+  <text x="52" y="1194" font-size="16" fill="#536476" font-weight="400" text-anchor="start">Integration evidence, not population efficacy. Controlled histories and injected plans are disclosed; broader-family recall remains unmeasured.</text>
+</svg>

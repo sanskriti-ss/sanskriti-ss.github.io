@@ -1,0 +1,137 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title>Quarterly Progress</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/library.css?v=landing26" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="projects is-preload">
+		<div id="page-wrapper">
+
+			<header id="header">
+				<h1 id="logo"><a href="index.html">Home Page <span></span></a></h1>
+				<nav id="nav">
+					<ul>
+						<li><a href="index.html">Welcome</a></li>
+						<li class="submenu">
+							<a href="#">More</a>
+							<ul>
+								<li><a href="projects.html">Projects</a></li>
+								<li><a href="interests.html">Interests</a></li>
+								<li class="submenu">
+									<a href="#">Creations</a>
+									<ul>
+										<li><a href="mandalas.html">Mandalas and Art</a></li>
+										<li><a href="paintings.html">Paintings</a></li>
+										<li><a href="oldwriting.html">Older Writing</a></li>
+									</ul>
+								</li>
+							</ul>
+						</li>
+					</ul>
+				</nav>
+			</header>
+
+			<article id="main">
+				<header class="special container">
+					<div class="bookshelf page-header-shelf">
+						<div class="shelf-board"></div>
+						<div class="books-row compact">
+							<a href="#" class="book horizontal silver-caps page-header-book" style="--book-color: #2d8f9a;">
+								<span class="spine-text">Quarterly Progress</span>
+							</a>
+						</div>
+					</div>
+				</header>
+
+				<section class="wrapper style3 container">
+					<div class="content">
+						<header class="major">
+							<h2>Quarterly Progress</h2>
+						</header>
+						<h3>1. <strong>Motivation</strong></h3>
+						<p>When interacting with LLMs we usually are asking them to do tasks; these are becoming increasingly complicated. It would be nice to have LLMs, especially coding agents, do what we intend them to do (compliantly) not just what we explicitly ask them to do.</p>
+						<p>To provide an example, ‘edit the framework to test these evals on these opensource models’ should not automatically send the new experimental setup and start burning API credits. As another example, if you task a robot to deliver lunches, it should not bring packages into non-aerated rooms where people have airborne-allergies.</p>
+						<p>There are many other use cases across basically all domains: marketing, robotics, data analysis (eg running code without cross validation set up).</p>
+						<p>In the real world, people will be doing complex interactions and will want to have tool-order call restrictions and contracts that change and grow as they go on use-cases that are beyond the ones used to make the initial library. A static library is not enough; making a dynamic list of 'restrictions' or 'rules' is necessary. In addition, you want problems to be foreseen before they are executed. If we can monitor potential tasks or interactions that are high-risk for violations despite not having specific rules against them, this increases the usability of the harness.</p>
+						<h4>1.1 Current limitations:</h4>
+						<p>Just using LLMs to formalize is expensive (expect costs to go down)</p>
+						<ul class="default">
+							<li>People don’t clarify what they want on the first prompt, and the model needs to make a lot of assumptions</li>
+							<li>E.g. the ‘bring the package to John’ example that Yifeng has in his preprint</li>
+						</ul>
+						<p>You would want the model to ask follow-up questions, but this is not guaranteed to happen effectively.</p>
+						<ul class="default">
+							<li>As a personal anecdote: was doing a personal project, one of my peers didn’t do dimension reduction or anything really for 3000 parameters on 40 molecular inputs… ofc overfitting, artificially inflated predictability scores</li>
+							<li>Incorrectly suggesting bootstrapping ← you want model questions/followups to be good</li>
+						</ul>
+						<p>Ideally it’s personalizable + recursive:</p>
+						<ul class="default">
+							<li>Don’t want to tell your deliverybot to avoid the ‘do not access’ area over and over</li>
+						</ul>
+						<h4>1.2 The LtLf Approach</h4>
+						<p>(In progress)</p>
+						<h3><strong>Current progress</strong></h3>
+						<p>As a preliminary exploration, I set up a few different tasks using the healthcare-SOP, banking-SOP, and Tau2 for longer horizons. I then ran a variety of models (from OSS ones to larger ones like Astra) to see how well they were at generating LTLf language for new rules from sample traces.</p>
+						<details>
+							<summary>More details on the preliminary experiments</summary>
+							<ul class="default">
+								<li>For the healthcare-SOP, this was the rule we wanted it to recover: When the SOP requires login, a successful login_user must occur before a successful update_policy.</li>
+								<li>For the banking-SOP, we wanted it to recover: When the task’s SOP requires admin authentication, a successful authenticate_admin_password must occur before a successful transfer_funds.</li>
+								<li>We provided 20 examples where the rule was followed, and 20 where it was violated and flagged as such.</li>
+								<li>I then asked the model to infer a concise rule and express it in LTLf, in a way that would generalize to real use-cases.</li>
+								<li>We then used a higher-level LLM grader with human checks in order to 'grade' the responses: if the key ordering rule was recovered, if it respected scope for the prerequisite, if it made incorrect assumptions, and if it actually generalized rather than being the result of memorized examples.</li>
+								<li>The LLMs we evaluated ranged from 32B open source models, to 120B-GPT-OSS, to various grok, Claude, and ChatGPT models, up to frontier models.</li>
+								<li>Overall findings were that frontier and recent models (most &lt;6 months American models as of October 2026) recovered the rules reliably and generalized as well.</li>
+							</ul>
+						</details>
+						<p>However, these were rather formulaic examples, and not necessarily part of a generalizable framework. In the real world, you want to catch new 'incorrect' tool calls before they happen, not after you have many examples from them. To do this, I set up a sample environment using some Tau2 tasks.</p>
+						<h3><strong>Next steps</strong></h3>
+						<p>(incoming soon)</p>
+					</div>
+				</section>
+			</article>
+
+			<div class="bookshelf footer-shelf">
+				<div class="shelf-board"></div>
+				<div class="books-row compact">
+					<div class="shelf-decor plant-image">
+						<img src="assets/css/images/plants/plant3.png" alt="Plant decoration" />
+					</div>
+					<a href="contact.html" class="book horizontal" style="--book-color: #7a8a9a; --book-height: 28px;">
+						<span class="spine-text">Contact</span>
+					</a>
+					<a href="https://github.com/sanskriti-ss" class="book horizontal silver-caps" style="--book-color: #6a7a8a; --book-height: 26px;" target="_blank">
+						<span class="spine-text">GitHub</span>
+					</a>
+					<a href="https://ca.linkedin.com/in/sanskriti" class="book horizontal" style="--book-color: #3d6a8a; --book-height: 30px;" target="_blank">
+						<span class="spine-text">LinkedIn</span>
+					</a>
+					<div class="shelf-decor candle-image">
+						<img src="assets/css/images/plants/candle.png" alt="Candle decoration" />
+					</div>
+				</div>
+				<div class="shelf-shadow"></div>
+			</div>
+			<footer id="footer" class="library-footer">
+				<ul class="copyright">
+					<li>&copy; Sanskriti</li>
+				</ul>
+			</footer>
+
+		</div>
+
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/jquery.dropotron.min.js"></script>
+		<script src="assets/js/jquery.scrolly.min.js"></script>
+		<script src="assets/js/jquery.scrollgress.min.js"></script>
+		<script src="assets/js/jquery.scrollex.min.js"></script>
+		<script src="assets/js/browser.min.js"></script>
+		<script src="assets/js/breakpoints.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<script src="assets/js/main.js"></script>
+	</body>
+</html>
